@@ -1,11 +1,18 @@
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
+from app.rotas import cliente
 
 app = FastAPI (
     title= 'teclog solutions API',
     description='CRM para techlog solutions',
     version='1.0.0',
 )
+
+app.include_router(cliente.router)
+
+@app.get("/")
+async def health_check():
+    return {"status": "OK"}
 
 @app.get("/front", response_class=HTMLResponse)
 async def front_page():
